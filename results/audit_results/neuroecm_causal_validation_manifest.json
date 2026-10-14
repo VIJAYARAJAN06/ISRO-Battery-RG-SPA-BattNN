@@ -1,0 +1,78 @@
+{
+  "audit_timestamp": "2026-10-15T00:42:00",
+  "checkpoint_verified": {
+    "path": "checkpoints/neuro_ecm_model.pth",
+    "sha256": "dda3085473b0a0ca340b2d6e4645c14a24a29c0c7b2a0ce90dc751a5485c50c7",
+    "config": {
+      "V0": 4.2,
+      "R0": 0.05,
+      "R2": 0.008,
+      "C1": 280.0,
+      "C2": 16.0,
+      "dt": 1.0,
+      "stage1_lstm": {
+        "input_size": 2,
+        "hidden_size": 128,
+        "num_layers": 4
+      },
+      "stage2_mlp": {
+        "g2": [
+          2,
+          8,
+          8,
+          1
+        ],
+        "g3": [
+          1,
+          8,
+          4,
+          1
+        ]
+      }
+    }
+  },
+  "data_file_verified": {
+    "path": "references/BattNN/data/LabData/B1-cycle1-len189.npy",
+    "raw_mat_path": "data/raw/B1_cycle1.mat",
+    "samples": 189,
+    "verified_time_step_dt": 1.0,
+    "current_range_A": [
+      1.9986,
+      6.0
+    ],
+    "voltage_range_V": [
+      3.005,
+      4.1091
+    ]
+  },
+  "controlled_interventions_summary": {
+    "Run_A_Baseline": {
+      "MAE": 0.75898,
+      "Final_Vt": 1.82968,
+      "Max_V1": 2.25269,
+      "Status": "Baseline Drift Confirmed"
+    },
+    "Run_B_Synthetic_SOC": {
+      "MAE": 0.76024,
+      "Final_Vt": 1.82452,
+      "Max_V1": 2.25269,
+      "Status": "SOC Non-Causal"
+    },
+    "Run_C_Bounded_R1": {
+      "MAE": 0.28984,
+      "Final_Vt": 3.981,
+      "Max_V1": 0.28299,
+      "Status": "R1 Bound Causal Factor Proven"
+    },
+    "Run_D_Paper_Euler": {
+      "MAE": "inf",
+      "Final_Vt": "inf",
+      "Status": "Paper Euler Mathematical Instability Proven"
+    },
+    "Run_E_Timestep_8s": {
+      "MAE": 9.20085,
+      "Final_Vt": -13.89381,
+      "Status": "Timestep Mismatch Proven Destabilizing"
+    }
+  }
+}
