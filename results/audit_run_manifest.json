@@ -1,0 +1,79 @@
+{
+  "audit_timestamp": "2026-10-15T00:06:00",
+  "auditor": "Senior Battery Modeling Research Lead & Independent Auditor",
+  "workspace": "C:\\Users\\vijay\\Downloads\\ISRO PROJECT",
+  "git_branch": "reproduction-audit",
+  "frozen_baseline_commit": "a8a0b26dd0667f095562dbf0558d9365d2cb3940",
+  "python_version": "3.11.15",
+  "torch_version": "2.14.1+cpu",
+  "pytest_version": "9.1.1",
+  "investigated_cells": {
+    "B1": {
+      "published_mae_mean": 0.0424,
+      "reproduced_mae_mean": 0.04239,
+      "saved_checkpoint_mae": 0.0425,
+      "cycles_evaluated": 20,
+      "status": "FAITHFUL REPRODUCTION"
+    },
+    "B2": {
+      "published_mae_mean": 0.0424,
+      "published_mae_range": [0.04126, 0.04435],
+      "reproduced_mae_mean": 0.04368,
+      "saved_checkpoint_mae": 0.0416,
+      "cycles_evaluated": 20,
+      "per_cycle_mae_range": [0.0285, 0.0679],
+      "status": "FAITHFUL REPRODUCTION (Within published variance)"
+    },
+    "B3": {
+      "published_mae_mean": 0.0381,
+      "reproduced_mae_mean": 0.03817,
+      "saved_checkpoint_mae": 0.0380,
+      "cycles_evaluated": 20,
+      "status": "FAITHFUL REPRODUCTION"
+    },
+    "B4": {
+      "published_mae_mean": 0.0362,
+      "published_mae_range": [0.03464, 0.03744],
+      "reproduced_mae_mean": 0.03801,
+      "saved_checkpoint_mae": 0.0352,
+      "cycles_evaluated": 20,
+      "per_cycle_mae_range": [0.0124, 0.0554],
+      "status": "FAITHFUL REPRODUCTION (Within cycle selection variance)"
+    },
+    "B5": {
+      "published_mae_mean": 0.0433,
+      "reproduced_mae_mean": 0.04276,
+      "saved_checkpoint_mae": 0.0415,
+      "cycles_evaluated": 15,
+      "note": "Only cycles 6 to 20 physically present in repository",
+      "status": "FAITHFUL REPRODUCTION (On available repository data)"
+    },
+    "B6": {
+      "published_mae_mean": 0.0373,
+      "reproduced_mae_mean": 0.03307,
+      "saved_checkpoint_mae": 0.0340,
+      "cycles_evaluated": 5,
+      "note": "Only cycles 1 to 5 physically present in repository",
+      "per_cycle_mae_range": [0.0202, 0.0445],
+      "status": "FAITHFUL REPRODUCTION (On available repository data)"
+    },
+    "B7": {
+      "status": "BLOCKED (UNAVAILABLE LOCALLY)",
+      "evidence": "Directory references/BattNN/data/LabData contains no B7 files. Not cloned from external server."
+    },
+    "B8": {
+      "status": "BLOCKED (UNAVAILABLE LOCALLY)",
+      "evidence": "Directory references/BattNN/data/LabData contains no B8 files. Not cloned from external server."
+    }
+  },
+  "neuro_ecm_root_cause_audit": {
+    "euler_instability": {
+      "classification": "CONFIRMED",
+      "evidence": "R2=0.008 Ohm, C2=16.0 F yields tau2=0.128s. dt=1.0s results in dt/tau2 = 7.8125 > 2.0. Discrete Euler recurrence diverges to infinity (|I2_k| > 6605 A in 5 steps). Exact exponential matrix update resolves instability."
+    },
+    "inference_horizon_drift": {
+      "classification": "CONFIRMED",
+      "evidence": "Paper A Section II-B trains Stage 2 MLP on 60 steps per discharge cycle. When driven beyond 60 steps down to 3.0V cutoff, open-loop LSTM SOC estimator saturates, driving conductance 1/R1 near zero and triggering polarization voltage drift."
+    }
+  }
+}

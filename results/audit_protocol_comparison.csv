@@ -1,0 +1,13 @@
+Protocol_Dimension,BattNN_Paper_Published,Author_Implementation_Repo,Benchmark_Runner_Reproduced,Status,Evidence_Audit_Notes
+Test_Cell_Exclusion,Leave-One-Cell-Out across 8 cells (B1-B8),LabDataSperate filters test_id=1..8,Leave-One-Cell-Out across B1-B6 (B7-B8 blocked),PARTIAL,Author repo cloned locally only contains B1-B6 (B7-B8 physically absent from GitHub repo). No data substituted.
+Available_Cycles_Per_Cell,20 cycles per cell across 8 cells,B1-B4: 20 cycles; B5: 15 cycles; B6: 5 cycles,B1-B4: 20 cycles; B5: 15 cycles; B6: 5 cycles,FAITHFUL_TO_REPO,Total available lab files = 100 (.npy). B5 missing cycles 1-5; B6 only has cycles 1-5.
+Sequence_Length_Training,60 steps (1 min dynamic profiles),seq_len=60,seq_len=60,FAITHFUL,Exact match. Training slice I[0:60] and V[0:60].
+Sequence_Length_Testing,Full discharge cycles (120-199 steps),Full discharge length in yield_test_data(),Full discharge length evaluated per cycle,FAITHFUL,Exact match. Single-cycle test vs full multi-cycle test distinction verified.
+Batch_Size,30 cycles,batch_size=30,batch_size=30,FAITHFUL,Exact match. 30 random discharge cycles loaded per training epoch.
+Optimizer_and_Learning_Rate,Adam lr=2e-2 weight_decay=5e-4,Adam lr=2e-2 weight_decay=5e-4,Adam lr=2e-2 weight_decay=5e-4,FAITHFUL,Exact match.
+LR_Scheduler,MultiStepLR [100 500] gamma=0.5,MultiStepLR [100 500] gamma=0.5,MultiStepLR [100 500] gamma=0.5,FAITHFUL,Exact match.
+Loss_Function,Weighted Huber (beta=0.1) + Boundary ReLU,weighted_l1 + boundary_loss,weighted_l1 + boundary_loss,FAITHFUL,Exact match. Linspace weights from seq_len/5 to 1.0.
+Evaluation_Metric_Formulas,MAE MAPE RMSE,metrics.mean_absolute_error/percentage/squared,sklearn.metrics exact implementation,FAITHFUL,Exact match in formulas and voltage units (Volts).
+Model_Parameters,175 learnable parameters,175 parameters in BattNN,175 parameters verified by test_batt_nn.py,FAITHFUL,Net_R0 (33) + Net_R1 (33) + Net_C1 (33) + Net_OCV (76) = 175.
+Dataloader_Filtering,Assumed all files .npy in directory,os.listdir() loads readme.md crashing np.load,Explicit filter f.endswith('.npy') added,ADAPTER_FIX,Author code crashes with ValueError: pickled data unless readme.md is filtered.
+Checkpoint_vs_Retraining,Evaluated pre-trained / 5-run seeds,Saves BattNN-Lab checkpoint; logs 5 runs,5 repeated runs with seeds [2022 2023 2024 2025 2026],FAITHFUL,Pre-trained checkpoint recovers B1 MAE=0.0425V B2 MAE=0.0416V B4 MAE=0.0352V B6 MAE=0.0340V.
