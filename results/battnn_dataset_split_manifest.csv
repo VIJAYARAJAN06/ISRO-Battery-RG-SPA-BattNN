@@ -1,0 +1,14 @@
+Dataset,Case,Train_Cycles_Count,Test_Cycles_Count,Train_Files_Sample,Test_Files_Sample
+LabData,B1,30,20,B3-cycle4-len182.npy;B3-cycle9-len135.npy;B4-cycle12-len140.npy;B4-cycle16-len155.npy;B2-cycle14-len153.npy,B1-cycle1-len189.npy;B1-cycle10-len169.npy;B1-cycle11-len167.npy;B1-cycle12-len153.npy;B1-cycle13-len170.npy
+LabData,B2,30,20,B3-cycle4-len182.npy;B3-cycle9-len135.npy;B4-cycle12-len140.npy;B4-cycle16-len155.npy;B1-cycle14-len162.npy,B2-cycle1-len144.npy;B2-cycle10-len150.npy;B2-cycle11-len139.npy;B2-cycle12-len177.npy;B2-cycle13-len164.npy
+LabData,B3,30,20,B2-cycle4-len120.npy;B2-cycle9-len152.npy;B4-cycle12-len140.npy;B4-cycle16-len155.npy;B1-cycle14-len162.npy,B3-cycle1-len130.npy;B3-cycle10-len134.npy;B3-cycle11-len159.npy;B3-cycle12-len188.npy;B3-cycle13-len182.npy
+LabData,B4,30,20,B2-cycle4-len120.npy;B2-cycle9-len152.npy;B3-cycle12-len188.npy;B3-cycle16-len154.npy;B1-cycle14-len162.npy,B4-cycle1-len151.npy;B4-cycle10-len126.npy;B4-cycle11-len156.npy;B4-cycle12-len140.npy;B4-cycle13-len152.npy
+LabData,B5,30,15,B1-cycle12-len153.npy;B4-cycle20-len132.npy;B4-cycle6-len138.npy;B3-cycle8-len149.npy;B1-cycle14-len162.npy,B5-cycle10-len173.npy;B5-cycle11-len166.npy;B5-cycle12-len134.npy;B5-cycle13-len131.npy;B5-cycle14-len167.npy
+LabData,B6,30,5,B3-cycle16-len154.npy;B4-cycle1-len151.npy;B5-cycle19-len157.npy;B3-cycle4-len182.npy;B2-cycle11-len139.npy,B6-cycle1-len174.npy;B6-cycle2-len127.npy;B6-cycle3-len136.npy;B6-cycle4-len148.npy;B6-cycle5-len143.npy
+LabData,B7,0,0,NOT AVAILABLE IN LOCAL REPO,NOT AVAILABLE IN LOCAL REPO
+LabData,B8,0,0,NOT AVAILABLE IN LOCAL REPO,NOT AVAILABLE IN LOCAL REPO
+NASA11,RW3,30,70,"Indices: [np.int32(98), np.int32(10), np.int32(4), np.int32(18), np.int32(88)]","Indices: [np.int32(0), np.int32(46), np.int32(61), np.int32(80), np.int32(65)]"
+NASA11,RW4,30,70,"Indices: [np.int32(98), np.int32(10), np.int32(4), np.int32(18), np.int32(88)]","Indices: [np.int32(0), np.int32(46), np.int32(61), np.int32(80), np.int32(65)]"
+NASA11,RW5,30,70,"Indices: [np.int32(98), np.int32(10), np.int32(4), np.int32(18), np.int32(88)]","Indices: [np.int32(0), np.int32(46), np.int32(61), np.int32(80), np.int32(65)]"
+NASA11,RW6,30,70,"Indices: [np.int32(98), np.int32(10), np.int32(4), np.int32(18), np.int32(88)]","Indices: [np.int32(0), np.int32(46), np.int32(61), np.int32(80), np.int32(65)]"
+SimData,Sim,100,100,"n-3_length-61_segment-[25, 22, 14].npy;n-3_length-61_segment-[30, 22, 9].npy;n-3_length-62_segment-[23, 29, 10].npy;n-3_length-62_segment-[25, 18, 19].npy;n-3_length-62_segment-[28, 21, 13].npy","n-3_length-62_segment-[16, 21, 25].npy;n-3_length-63_segment-[27, 23, 13].npy;n-3_length-64_segment-[21, 30, 13].npy;n-3_length-65_segment-[23, 28, 14].npy;n-3_length-65_segment-[29, 23, 13].npy"
