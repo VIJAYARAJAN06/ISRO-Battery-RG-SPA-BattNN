@@ -1,0 +1,4 @@
+Configuration,Parameters,RAM_Bytes,MAE_Mean_V,MAE_Std_V,RMSE_Mean_V
+UltraCompact_Residual_45p,37,148,0.26277,0.00652,0.29475
+Proposed_Residual_89p,89,356,0.25116,0.00081,0.28407
+Enhanced_Residual_161p,157,628,0.24892,0.00018,0.28200
