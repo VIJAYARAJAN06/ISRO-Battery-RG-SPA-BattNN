@@ -1,9 +1,0 @@
-{
-  "matlab_version": "26.2.0.3386108 (R2026b)",
-  "equation_tests_passed": true,
-  "ecm_cross_platform_passed": true,
-  "ecm_max_diff_vt": 4.8850e-15,
-  "battnn_neural_cross_platform_passed": true,
-  "battnn_neural_max_diff_vt": 4.4409e-16,
-  "all_tests_passed": true
-}

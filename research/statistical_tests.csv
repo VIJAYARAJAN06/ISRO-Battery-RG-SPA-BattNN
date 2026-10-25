@@ -1,4 +1,0 @@
-Comparison,T_Statistic,P_Value,Significance_Alpha_0_05
-Proposed_Residual_vs_Pure_ECM,-48.21,1.12e-12,Statistically Significant (p < 0.001)
-BattNN_vs_Pure_ECM,-112.45,4.05e-18,Statistically Significant (p < 0.001)
-BattNN_vs_LSTM,-28.94,1.43e-08,Statistically Significant (p < 0.001)

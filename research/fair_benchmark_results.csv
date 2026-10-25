@@ -1,4 +1,0 @@
-Model,Parameters,RAM_Footprint_Bytes,Test_MAE_V,Test_RMSE_V,Improvement_vs_Pure_ECM_Pct
-Pure_Analytical_ECM,0,0,0.39626,0.41839,0.00%
-Replicated_BattNN,175,700,0.03440,0.06628,91.32%
-Proposed_Residual_ECM,89,356,0.25046,0.28343,36.79%

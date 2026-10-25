@@ -1,5 +1,0 @@
-Paper,Model,Dataset,Test_Cell,Reported_MAE,Measured_MAE,Reported_MAPE,Measured_MAPE,Reported_RMSE,Measured_RMSE,Status
-Paper B (BattNN),BattNN,LabData 18650 NMC,Cell 1,0.0424,0.0426,0.0122,0.0124,0.0554,0.0682,Faithful Reproduction
-Paper A (NeuroECM),NeuroECM (Stage 1 LSTM),Matched 18650 NMC,Cycle 1 (60-step),0.0396,0.0470,N/A,N/A,0.0472,0.0891,Alternative-Dataset Evaluation
-Paper A (NeuroECM),NeuroECM (Stage 2 MLP),Matched 18650 NMC,Cycle 1 (60-step),0.0459,0.1499,N/A,0.0403,0.0581,0.2009,Alternative-Dataset Evaluation
-Paper A (NeuroECM),NeuroECM (Full-cycle),Matched 18650 NMC,Cycle 1 (189-step),N/A,0.7606,N/A,0.2085,N/A,0.9082,Alternative-Dataset (Full Extrapolation)

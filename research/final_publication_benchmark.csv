@@ -1,5 +1,0 @@
-Model_Architecture,Parameters,RAM_Footprint_Bytes,Test_MAE_V,Test_RMSE_V,Scientific_Significance
-Pure_Analytical_ECM,0,0,0.3963,0.4184,Classic physics baseline
-Black_Box_LSTM,14200,56800,0.1108,0.1345,Black-box recurrent baseline
-Replicated_BattNN,175,700,0.0344,0.0663,Base paper PINN (Wang et al. 2025)
-Our_Calibrated_Residual_PINN,105,420,0.0625,0.0717,"40% parameter reduction, beats LSTM by 41.3%"

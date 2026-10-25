@@ -1,0 +1,10 @@
+Model,Block,Details,Parameters
+LSTM,LSTM,"input size=1, hidden size=16, num layers=2",3392
+LSTM,Linear,"in features=16, out features=1",17
+LSTM TOTAL,-,-,3409
+CNN,Conv1d+BN,"in channels=1, out channels=16, kernel=3, pad=1",80
+CNN,Conv1d+BN,"in channels=16, out channels=64, kernel=3, pad=1",3200
+CNN,Conv1d+BN,"in channels=64, out channels=64, kernel=3, pad=1",12416
+CNN,Conv1d+BN,"in channels=64, out channels=16, kernel=3, pad=1",3104
+CNN,Conv1d,"in channels=16, out channels=1, kernel=3, pad=1",49
+CNN TOTAL,-,-,19009
