@@ -1,0 +1,2 @@
+condition,max_diff_soc,mae_diff_soc,max_diff_vrc1_v,mae_diff_vrc1_v,max_diff_vrc2_v,mae_diff_vrc2_v,timing_aligned
+BasePaper_Lab1_2A_Discharge,0,0,6.93889390390723e-18,7.38180202543322e-19,2.08166817117217e-17,5.53865833220786e-18,1

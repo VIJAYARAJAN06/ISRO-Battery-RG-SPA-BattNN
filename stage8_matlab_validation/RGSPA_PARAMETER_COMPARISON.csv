@@ -1,0 +1,4 @@
+dataset_id,total_parameters,k_selected,max_unselected_drift,selected_l2_movement,bitwise_invariant
+BasePaper_Lab1,769,25,0,0.223203965065403,1
+ISRO_LEO_Satellite_Orbit,769,25,0,0.013226037555402,1
+Aerospace_DST_Dynamic_Stress,769,25,0,0.0770860945087364,1

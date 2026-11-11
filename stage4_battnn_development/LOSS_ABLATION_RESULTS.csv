@@ -1,0 +1,7 @@
+dataset,ablation_condition,test_mae_mv,test_rmse_mv
+BasePaper_Lab1,"Ablation 1: Voltage Loss Only (lambda_r=0, lambda_t=0, lambda_p=0)",183.8616338269464,206.6530195308542
+BasePaper_Lab1,"Full PI Loss (lambda_v=1.0, lambda_r=0.05, lambda_t=0.01, lambda_p=0.05)",180.09936398473278,203.32948359099998
+ISRO_LEO_Satellite_Orbit,"Ablation 1: Voltage Loss Only (lambda_r=0, lambda_t=0, lambda_p=0)",2.8217050764295792,3.365962667807812
+ISRO_LEO_Satellite_Orbit,"Full PI Loss (lambda_v=1.0, lambda_r=0.05, lambda_t=0.01, lambda_p=0.05)",2.998696433173286,3.547315498438187
+Aerospace_DST_Dynamic_Stress,"Ablation 1: Voltage Loss Only (lambda_r=0, lambda_t=0, lambda_p=0)",155.70550229814316,190.6576416457957
+Aerospace_DST_Dynamic_Stress,"Full PI Loss (lambda_v=1.0, lambda_r=0.05, lambda_t=0.01, lambda_p=0.05)",154.7218296262953,189.9434506139663

@@ -1,0 +1,4 @@
+test_regime,duration_steps,final_v_fast_v,final_v_slow_v,max_terminal_v,min_terminal_v,is_finite,stability_verdict
+10000_step_zero_current_decay,10000,0.0,0.0,4.2,4.2,True,STABLE
+micro_step_dt_1e-4s,1,1.666620371226779e-06,1.3333315555530413e-07,4.1299981561846675,4.1299981561846675,True,STABLE
+large_step_dt_1000s,1,0.03,0.049999999999868844,3.6471694444445757,3.6471694444445757,True,STABLE

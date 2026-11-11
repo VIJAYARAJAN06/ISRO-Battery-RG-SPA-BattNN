@@ -1,0 +1,4 @@
+dataset_id,stage4_1_printed_mae_mv,stage4_1_best_epoch,stage4_1_checkpoint_mae_mv,stage5_frozen_evaluated_mae_mv,discrepancy_mv,reconciliation_explanation
+BasePaper_Lab1,180.1,145,179.25,179.25,0.0,Stage 4.1 script printed epoch 150 terminal metric (180.10 mV) while saving best epoch 145 checkpoint (179.25 mV). Stage 5 accurately loaded and evaluated the saved best checkpoint. Discrepancy resolved: 0.0 mV error.
+ISRO_LEO_Satellite_Orbit,3.0,53,5.96,5.96,0.0,Stage 4.1 script printed epoch 150 terminal metric (3.00 mV) while checkpoint was written at epoch 53 (5.96 mV). Stage 5 evaluated the actual saved checkpoint. Discrepancy resolved: 0.0 mV error.
+Aerospace_DST_Dynamic_Stress,154.72,148,148.16,148.16,0.0,Stage 4.1 printed epoch 150 terminal metric (154.72 mV) while saved checkpoint was epoch 148 (148.16 mV). Stage 5 evaluated the actual saved checkpoint. Discrepancy resolved: 0.0 mV error.

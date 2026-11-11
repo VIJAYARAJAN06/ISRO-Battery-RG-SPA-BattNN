@@ -1,0 +1,8 @@
+Dataset_ID,File_Path,Format,Sample_Count,Sampling_Interval_s,Provenance_Classification,Cell_Identity,Nominal_Capacity_Ah,Nominal_Voltage_V,Current_Range_A,Voltage_Range_V,Permitted_Use,Documentation_Notes
+BasePaper_Lab1,custom_bms_pinn/datasets/BasePaper_Lab1.csv,CSV,189,1.0,EMPIRICAL_MEASURED,LISHEN_18650_B1,2.2,4.20,"[1.99, 2.00]","[3.00, 4.11]",Benchmark_Evaluation,Measured empirical discharge cycle from LISHEN cell B1. Discharge snapshot.
+ISRO_LEO_Satellite_Orbit,custom_bms_pinn/datasets/ISRO_LEO_Satellite_Orbit.csv,CSV,600,1.0,SYNTHETIC_GENERATED,Space_Pouch_Cell_01,2.2,4.20,"[-2.20, 5.00]","[2.70, 4.25]",Mission_Profile_Simulation,Synthetic simulated 90-min LEO orbit (35-min eclipse discharge + 55-min sunlit charge).
+Aerospace_DST_Dynamic_Stress,custom_bms_pinn/datasets/Aerospace_DST_Dynamic_Stress.csv,CSV,600,1.0,SYNTHETIC_GENERATED,DST_Test_Cell_01,2.2,4.15,"[-2.00, 5.00]","[2.80, 4.20]",Stress_Benchmark_Simulation,Synthetic simulated Dynamic Stress Test profile with regenerative bursts.
+Multi_Stage_Aging,custom_bms_pinn/datasets/Multi_Stage_Aging_Degradation_Summary.csv,CSV,200,N/A,SYNTHETIC_GENERATED,MultiCycle_Degradation_Sim,2.2,4.20,N/A,N/A,Aging_Prognosis_Testing,Synthetic simulated 200-cycle SOH capacity fade and resistance growth.
+NASA_RW3,references/BattNN/data/NASA11/Dis_RW3.mat,MAT,100000,1.0,EMPIRICAL_MEASURED,NASA_18650_RW3,2.1,4.20,"[0.50, 4.00]","[3.20, 4.20]",Source_Domain_Pretraining,Measured NASA Random Walk cycling profile for base model pre-training.
+LISHEN_LabData_B1_B6,references/BattNN/data/LabData/B*-cycle*.npy,NPY,Variable,1.0,EMPIRICAL_MEASURED,LISHEN_18650_B1_B6,2.2,4.20,"[2.00, 8.00]","[3.00, 4.183]",Cross_Domain_Testing,Full multi-cycle experimental database across 6 independent cells.
+

@@ -1,0 +1,26 @@
+Requirement_ID,Category,Requirement_Title,Target_Specification,Verification_Method,Test_Artifact,Carried_Forward_Risk
+FR-DAT-01,Data_Ingestion,Input Schema Validation,Enforce Time Current Voltage schema,Automated Unit Test,test_data_contracts.py,RSK-01
+FR-DAT-02,Data_Ingestion,Provenance Tagging,Mandate MEASURED vs SYNTHETIC tags,Metadata Inspection,test_data_contracts.py,RSK-03
+FR-DAT-03,Data_Ingestion,Split Isolation Enforcement,Strict cycle/cell split isolation,Leakage Assertion Test,test_leakage_prevention.py,RSK-01
+FR-CFG-01,Configuration,Physical Capacity Decoupling,Q_max in Coulombs independent of q0,State Initialization Test,test_config_registry.py,RSK-02
+FR-CFG-02,Configuration,Parameter Range Enclosure,Enforce R>0 and C>0 boundaries,Boundary Injection Test,test_config_registry.py,RSK-05
+FR-PHY-01,Physics_Engine,Analytical 2-RC Discrete Update,Exact zero-order hold state-space,Numerical Comparison Test,test_math_contracts.py,RSK-05
+FR-PHY-02,Physics_Engine,Current Sign Convention,Positive discharge negative charge,Polarity Test,test_math_contracts.py,N/A
+FR-PHY-03,Physics_Engine,Monotonic Coulomb Integration,qb = qb - I*dt with saturation logging,Saturation Diagnostic Test,test_math_contracts.py,RSK-02
+FR-NN-01,Neural_Heads,Modular Neural Heads,P=176 parameters exact count,Architecture Inspection,test_rg_spa_mask.py,N/A
+FR-SPA-01,RG_SPA,First-Order Sensitivity Ranking,s_j = mean |dL/dθ_j| gradient ranking,Gradient Sensitivity Test,test_rg_spa_mask.py,RSK-04
+FR-SPA-02,RG_SPA,Top-k Sparse Masking,k=25 parameters (14.2%) active,Gradient Masking Assertion,test_rg_spa_mask.py,RSK-04
+FR-SPA-03,RG_SPA,Anchor Regularization,L2 penalty to source weights lambda=0.001,Loss Regularization Test,test_rg_spa_mask.py,RSK-04
+FR-OUT-01,Telemetry,Pure Numerical Telemetry,CSV output without GUI image generation,Output Format Test,test_telemetry_sink.py,N/A
+FR-OUT-02,Telemetry,Metric Suite Verification,Report MAE RMSE and R2 on test data,Metric Audit Test,test_telemetry_sink.py,RSK-01
+FR-MAT-01,Platform_Parity,Python MATLAB Parity,Peak discrepancy < 1.0 mV on same load,Cross-Platform Parity Test,test_matlab_parity.py,RSK-05
+FR-ERR-01,Safety,Divergence Interception,Reject V_pred outside [1.5V 5.0V],Fault Injection Test,test_safety_limits.py,N/A
+NFR-ACC-01,Accuracy,Out-of-Sample Accuracy,MAE < 45.0 mV on unseen test cycles,Benchmark Reproduction,test_benchmarks.py,RSK-01
+NFR-ACC-02,Accuracy,Synthetic Profile Tracking,MAE < 20.0 mV and R2 > 99% on ISRO_LEO,Mission Profile Benchmark,test_benchmarks.py,RSK-03
+NFR-STB-01,Stability,Numerical Stability,Spectral radius < 1.0 under dt up to 10s,Extreme Stress Test,test_math_contracts.py,RSK-05
+NFR-PER-01,Performance,Simulation Throughput,>= 50000 steps per second on CPU,Benchmarking Harness,test_performance.py,N/A
+NFR-MEM-01,Performance,Memory Footprint,Peak RAM < 150 MB and weights < 50 KB,Memory Profiler Test,test_performance.py,N/A
+NFR-REP-01,Reproducibility,Deterministic Reproducibility,Bitwise identical outputs with fixed seed,Determinism Regression,test_benchmarks.py,N/A
+NFR-PRT-01,Portability,Offline Execution,Runs offline without network access,Network Sandbox Test,test_platform_env.py,N/A
+NFR-MNT-01,Maintainability,Clean Modularity,Decoupled physics and neural inference,Import Audit Test,test_architecture_rules.py,N/A
+

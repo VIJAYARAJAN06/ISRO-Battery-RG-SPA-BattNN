@@ -1,0 +1,24 @@
+fault_id,fault_name,subsystem,injected_anomaly,expected_interception,actual_behavior,diagnostic_emitted,state_integrity_preserved,recovery_verified,test_result
+FI-TEL-01,NaN Current,Telemetry,current_a = np.nan,NumericalInstabilityError,Exception raised immediately,None,Yes,Yes,PASSED
+FI-TEL-02,Infinite Voltage,Telemetry,measured_voltage = np.inf,Safe ignore of measured residual,voltage_error_V set to None,None,Yes,Yes,PASSED
+FI-TEL-03,Negative dt,Telemetry,dt = -1.0,InvalidParameterError,Exception raised immediately,None,Yes,Yes,PASSED
+FI-TEL-04,Zero dt,Telemetry,dt = 0.0,InvalidParameterError,Exception raised immediately,None,Yes,Yes,PASSED
+FI-TEL-05,Duplicate Timestamp,Telemetry,t_k = t_{k-1},InvalidParameterError,Batch simulation halts,None,Yes,Yes,PASSED
+FI-TEL-06,Non-monotonic Timestamp,Telemetry,t_k < t_{k-1},InvalidParameterError,Batch simulation halts,None,Yes,Yes,PASSED
+FI-TEL-07,Large Sampling Gap,Telemetry,dt = 3600.0,Stable ZOH integration,State bounded without overflow,None,Yes,Yes,PASSED
+FI-TEL-08,Current Polarity Step,Telemetry,Negative / Positive I,Accurate Coulomb counting,SOC increments on charge,None,Yes,Yes,PASSED
+FI-PHY-13,Negative Resistance,Physics Core,r0_ohmic = -0.035,InvalidParameterError,Config validation rejects,PARAMETER_NON_PHYSICAL,Yes,Yes,PASSED
+FI-PHY-14,Zero Capacitance,Physics Core,c1_fast = 0.0,InvalidParameterError,Config validation rejects,PARAMETER_NON_PHYSICAL,Yes,Yes,PASSED
+FI-PHY-15,Negative Capacity,Physics Core,nominal_capacity_ah = -2.0,InvalidParameterError,Config validation rejects,PARAMETER_NON_PHYSICAL,Yes,Yes,PASSED
+FI-PHY-16,Invalid Initial SOC,Physics Core,initial_soc = 1.5,InvalidParameterError,Config validation rejects,PARAMETER_NON_PHYSICAL,Yes,Yes,PASSED
+FI-PHY-17,Non-Monotonic OCV Table,Physics Core,soc non-increasing,InvalidParameterError,Table initialization rejects,None,Yes,Yes,PASSED
+FI-PHY-18,SOC Underflow Saturation,Physics Core,Deep discharge past empty,Diagnostic flag emitted,SOC clamped to 0.0,SOC_UNDERFLOW,Yes,Yes,PASSED
+FI-NN-21,Missing Checkpoint,Neural Model,Non-existent file path,FileNotFoundError,Runtime initialization halts,None,Yes,Yes,PASSED
+FI-NN-22,Corrupt Checkpoint,Neural Model,Random byte injection,PyTorch Deserialization Exception,Load aborted cleanly,None,Yes,Yes,PASSED
+FI-NN-23,Extreme Feature Input,Neural Model,1e6 magnitude features,Tanh residual bounding,delta_v bounded to +/-0.50V,None,Yes,Yes,PASSED
+FI-NN-24,Scaler Dimension Mismatch,Neural Model,5 features instead of 6,ValueError,Transform rejects bad shape,None,Yes,Yes,PASSED
+FI-SPA-30,Invalid K Count,RG-SPA Engine,K = 0 or K > P,ValueError,TopK selector rejects,None,Yes,Yes,PASSED
+FI-SPA-34,Unselected Parameter Invariance,RG-SPA Engine,10 optimization steps,Exact bitwise invariant,All unselected weights drift = 0.0,None,Yes,Yes,PASSED
+FI-RUN-41,Malformed Telemetry Sample,Runtime,Non-numeric timestamp,Pydantic ValidationError,Ingestion rejects packet,None,Yes,Yes,PASSED
+FI-RUN-44,Clean Runtime State Reset,Runtime,State reset during streaming,Zero step count & clean SOC,Engine reset without weight leak,READY,Yes,Yes,PASSED
+

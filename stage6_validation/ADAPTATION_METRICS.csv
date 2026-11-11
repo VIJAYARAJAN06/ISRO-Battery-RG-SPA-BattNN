@@ -1,0 +1,16 @@
+dataset_id,adaptation_mode,regime,sample_count,mae_mv,rmse_mv,max_ae_mv
+BasePaper_Lab1,RG_SPA_k25_regime_breakdown,all,29,164.69787729197535,190.07658810953856,427.0973205566406
+BasePaper_Lab1,RG_SPA_k25_regime_breakdown,discharge,29,164.69787729197535,190.07658810953856,427.0973205566406
+BasePaper_Lab1,RG_SPA_k25_regime_breakdown,charge,0,0.0,0.0,0.0
+BasePaper_Lab1,RG_SPA_k25_regime_breakdown,rest,0,0.0,0.0,0.0
+BasePaper_Lab1,RG_SPA_k25_regime_breakdown,pulse,0,0.0,0.0,0.0
+ISRO_LEO_Satellite_Orbit,RG_SPA_k25_regime_breakdown,all,90,9.509812461005318,10.000574521791883,15.689373016357422
+ISRO_LEO_Satellite_Orbit,RG_SPA_k25_regime_breakdown,discharge,0,0.0,0.0,0.0
+ISRO_LEO_Satellite_Orbit,RG_SPA_k25_regime_breakdown,charge,90,9.509812461005318,10.000574521791883,15.689373016357422
+ISRO_LEO_Satellite_Orbit,RG_SPA_k25_regime_breakdown,rest,0,0.0,0.0,0.0
+ISRO_LEO_Satellite_Orbit,RG_SPA_k25_regime_breakdown,pulse,0,0.0,0.0,0.0
+Aerospace_DST_Dynamic_Stress,RG_SPA_k25_regime_breakdown,all,90,140.42262766096326,186.6003414652761,381.70361518859863
+Aerospace_DST_Dynamic_Stress,RG_SPA_k25_regime_breakdown,discharge,67,186.12114707035803,216.17707067258308,381.70361518859863
+Aerospace_DST_Dynamic_Stress,RG_SPA_k25_regime_breakdown,charge,22,7.054827430031517,10.725931869333543,32.38725662231445
+Aerospace_DST_Dynamic_Stress,RG_SPA_k25_regime_breakdown,rest,1,12.713432312011719,12.713432312011719,12.713432312011719
+Aerospace_DST_Dynamic_Stress,RG_SPA_k25_regime_breakdown,pulse,6,116.35065078735352,179.90197244565658,381.70361518859863

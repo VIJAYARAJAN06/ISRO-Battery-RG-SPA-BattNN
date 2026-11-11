@@ -1,0 +1,15 @@
+Requirement_Claim_ID,Category,Claim_or_Requirement_Text,Verification_Evidence_Source,Artifact_File_Path,Metric_or_Result_Value,Audit_Status
+EV-01,Physics,2-RC Dual-Polarization State-Space Model,Unit Tests & Simulation Logs,custom_bms_pinn/physics_core/two_rc_model.py,Passes all 15 physics tests; exact OCV interpolation,PASS_VERIFIED
+EV-02,Architecture,Hybrid 2-RC PINN with Neural Residual Head,Architecture Verification Test,tests/neural_heads/test_battnn_mlp.py,769 total parameters (176 in hidden layers),PASS_VERIFIED
+EV-03,Adaptation,RG-SPA Top-k Selection with K=25 parameters (14.2%),Gradient Sensitivity Mask Engine,stage5_rg_spa/RG_SPA_MATHEMATICAL_VERIFICATION.md,K=25 out of 176 active parameters selected based on residual loss gradient,PASS_VERIFIED
+EV-04,Hyperparameter,Anchor regularizer strength lambda_a = 1.0 (normalized),Anchor Regularization Lineage Document,stage10_release/final_audit/ANCHOR_STRENGTH_LINEAGE.md,Normalized loss: (lambda_a / K) * sum((theta_j - theta_0,j)^2) with lambda_a = 1.0,PASS_VERIFIED
+EV-05,Accuracy,ISRO_LEO RG-SPA Nominal MAE = 149.26 mV,Benchmark CSV Summary,stage6_validation/BENCHMARK_RESULTS_SUMMARY.csv,MAE = 149.26 mV (Seed 42; 28 samples),PASS_VERIFIED
+EV-06,Robustness,ISRO_LEO RG-SPA 3-Seed MAE = 164.78 +/- 1.29 mV,Multi-Seed Evaluation Manifest,stage6_validation/MULTI_SEED_EXPERIMENT_MANIFEST.csv,164.78 +/- 1.29 mV (3 seeds; 5 samples / 20% budget),PASS_VERIFIED
+EV-07,Significance,Statistical Significance of Adaptation (p = 7.64e-42),Statistical Comparisons CSV,stage6_validation/STATISTICAL_COMPARISONS.csv,Frozen Base vs RG-SPA: t = 145.31; p = 7.64e-42; Cohen d = 26.98; Wilcoxon p = 3.73e-9,PASS_VERIFIED
+EV-08,Sparsity Margin,RG-SPA vs Random-K Performance Advantage,Statistical Comparisons CSV,stage6_validation/STATISTICAL_COMPARISONS.csv,RG-SPA (149.26 mV) vs Random-K (167.30 mV): margin = 18.04 mV,PASS_VERIFIED
+EV-09,Provenance,BasePaper_Lab1 Empirical Cell Provenance,Stage 0 Data Audit & References,audit_stage0/DATASET_PROVENANCE.md,LISHEN 18650 2.0 Ah cell; 2.0 A CC discharge; 189 points at 1.0 Hz,PASS_VERIFIED
+EV-10,Calibration Time,Physical Observation Window vs Computational Wall-Clock Time,Calibration Audit Document,stage10_release/final_audit/CALIBRATION_DURATION_FINAL_AUDIT.md,Physical window: 28.0 s (nominal) / 5.0 s (budget). Wall-clock CPU adaptation: ~0.103 s,PASS_VERIFIED
+EV-11,Checkpoints,6 Trained Checkpoints Intact and Verified,Verification Script Output,release/scripts/verify_checkpoints.py,All 6 checkpoints load and execute inference correctly (exit code 0),PASS_VERIFIED
+EV-12,Release Package,Self-Contained Standalone Distribution v1.0.0-rc2,Release Archive Verification Report,stage10_release/final_audit/RELEASE_ARCHIVE_VERIFICATION.md,Extracted and executed in clean directory; passed environment and simulation tests,PASS_VERIFIED
+EV-13,Documentation,Manuscript Draft IEEEtran & Publication Package,Publication Audit Document,stage10_release/final_audit/PUBLICATION_READINESS_AUDIT.md,Complete IEEEtran LaTeX & Markdown drafts with 10 reconciled sections and 17 verified references,PASS_VERIFIED
+
