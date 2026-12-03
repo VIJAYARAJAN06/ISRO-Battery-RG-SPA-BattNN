@@ -39,7 +39,7 @@ app.add_middleware(
 
 # Global runtime defaults
 DEFAULT_CFG = BatteryConfig.from_ah("CELL_BASEPAPER_01", 2.0, 0.035, 0.015, 120.0, 0.025, 1500.0, initial_soc=1.0, v0=4.20)
-DEFAULT_CKPT = "stage4_battnn_development/checkpoints/BasePaper_Lab1/best_model.pt"
+DEFAULT_CKPT = "checkpoints/pretrained/BasePaper_Lab1/best_model.pt"
 
 RUNTIME: Optional[RealTimeModelingRuntime] = None
 REPLAY_SOURCE: Optional[CSVReplaySource] = None

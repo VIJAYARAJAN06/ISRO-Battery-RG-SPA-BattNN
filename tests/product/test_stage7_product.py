@@ -22,8 +22,8 @@ from custom_bms_pinn.product.runtime import RealTimeModelingRuntime
 from custom_bms_pinn.product.ingestion import CSVReplaySource, SyntheticTelemetryGenerator
 from custom_bms_pinn.product.api import app
 
-CKPT_PATH = "stage4_battnn_development/checkpoints/BasePaper_Lab1/best_model.pt"
-CSV_PATH = "custom_bms_pinn/datasets/BasePaper_Lab1.csv"
+CKPT_PATH = "checkpoints/pretrained/BasePaper_Lab1/best_model.pt"
+CSV_PATH = "src/custom_bms_pinn/datasets/BasePaper_Lab1.csv"
 TEST_DB = "stage7_product/test_telemetry.db"
 
 

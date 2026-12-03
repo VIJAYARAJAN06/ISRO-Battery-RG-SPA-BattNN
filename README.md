@@ -1,67 +1,44 @@
-# Physics-Informed Neural Network (BattNN) Empirical Reproduction
+# Unified 2-RC RG-SPA-BattNN
 
-Exact reproduction and validation of the IEEE TNNLS 2025 research paper:
-> **"Inherently Interpretable Physics-Informed Neural Network for Battery Modeling and Prognosis"**  
-> *Fujin Wang, Mengxuan Li, et al., IEEE Transactions on Neural Networks and Learning Systems, Vol. 36, Jan 2025.*
+**Physics-Informed Dual-Polarization Battery Voltage Modeling & Residual-Guided Sparse Adaptation (`v1.0.0-rc2`)**
 
----
+## Repository Structure
 
-## 1. Ground-Truth Compliance & Reproducibility Protocol
-- **Zero-Cache / 100% Fresh Execution**: Every table, figure, and metric is generated dynamically from real training on the local machine CPU at runtime.
-- **Base Paper Ground Truth**: Published paper values are isolated in [`paper_reference.py`](file:///c:/Users/vijay/Downloads/ISRO%20PROJECT/paper_reference.py) solely for audit comparison.
-- **Zero Pre-Saved Images**: Every plot is rendered directly from memory arrays computed during that specific execution, stamped with the host machine's name and live execution timestamp.
-
----
-
-## 2. Directory Structure
 ```text
 ISRO PROJECT/
-├── matlab/                  # MATLAB & Simulink simulation suite
-│   ├── run_fresh_benchmark.m# Fresh MATLAB simulation & paper comparison
-│   ├── run_all.m            # Single-command runner
-│   ├── RUN_ME.m             # Interactive numbered menu simulator
-│   ├── BattNN_Simulink_Architecture.slx # Simulink block diagram
-│   └── *.m / *.mat          # Neural models, trained weights, figure renderers
-├── references/BattNN/       # Official reference repository & raw datasets
-│   ├── data/                # LabData (B1-B6), NASA11 (RW3-RW6), SimData
-│   └── BattNN.py, RNN.py, CNN.py, functions.py
-├── fresh_benchmark_results/ # Timestamped live outputs (generated fresh each run)
-│   ├── figures/             # Voltage tracking, Paper vs Live bar chart, Model benchmark
-│   └── tables/              # Fresh Table III, Base Paper Audit CSV, Run Manifest
-├── paper_reference.py       # Ground truth published metrics from Base Paper (IEEE TNNLS 2025)
-├── run_fresh_benchmark.py   # Single-command zero-cache fresh runner for ANY new PC / laptop
-└── requirements.txt         # Clean dependencies (torch, numpy, scipy, pandas, matplotlib)
+├── src/
+│   └── custom_bms_pinn/          # Core Python package (2-RC physics, Track A/B, RG-SPA, FastAPI product)
+├── checkpoints/
+│   ├── pretrained/               # Stage 4 pretrained Track B models (769 params)
+│   └── adapted/                  # Stage 5 RG-SPA sparse adapted models (K=25, 3.25% updated)
+├── matlab_simulink/
+│   ├── track_a_battnn/           # Base-paper MATLAB/Simulink reproduction
+│   └── track_b_2rc_validation/   # Independent 2-RC MATLAB & discrete Simulink (battery_2rc_exact.slx)
+├── tests/                        # 102 automated pytest tests
+├── experiments_and_audits/       # Stage 0–10 experiment logs, CSVs, and forensic audit reports
+├── paper_and_releases/           # IEEE manuscript draft, release package, and frozen v1.0.0-rc2 zip
+├── references/
+│   └── BattNN/                   # Official base-paper reference repo & NASA/LISHEN datasets
+├── run_product.py                # Launch FastAPI REST server & real-time browser dashboard
+├── run_product.bat               # Windows one-click launcher for run_product.py
+├── run_fresh_benchmark.py        # Zero-cache base-paper benchmark runner
+├── run_verified_fresh.py         # Full multi-seed base-paper verification suite
+├── pytest.ini                    # Configures pythonpath = src and testpaths = tests
+└── requirements.txt              # Python dependencies
 ```
 
----
+## Quick Start
 
-## 3. How to Run
+```powershell
+# 1. Install dependencies
+pip install -r requirements.txt
 
-### In Python (Zero-Cache Fresh Benchmark on ANY New Laptop / PC):
-Run this on ANY machine to train fresh models, audit directly against the base paper, and plot fresh images with the live timestamp and hardware specs:
-```bash
-# 1. Quick validation mode (Lab1, RW3, Sim - ~1 minute):
-python run_fresh_benchmark.py --fast
+# 2. Run all 102 automated tests
+pytest -q
 
-# 2. Target a single battery on demand:
-python run_fresh_benchmark.py --dataset Lab1
+# 3. Verify all 6 pretrained & adapted checkpoints
+python paper_and_releases/release/scripts/verify_checkpoints.py
 
-# 3. Full comprehensive run across all datasets:
-python run_fresh_benchmark.py --full
+# 4. Launch real-time product dashboard (http://127.0.0.1:8000/dashboard)
+python run_product.py
 ```
-*Outputs: Automatically saved into `fresh_benchmark_results/` with live audit tables (`fresh_Base_Paper_Comparison_Audit.csv`), live figures, and `live_run_manifest.json`.*
-
-### In MATLAB (Single Command):
-1. Open MATLAB and set current folder to `c:\Users\vijay\Downloads\ISRO PROJECT\matlab`.
-2. For Zero-Cache Fresh Base Paper Audit:
-   ```matlab
-   run_fresh_benchmark
-   ```
-3. For Full Simulation Suite & Simulink:
-   ```matlab
-   run_all
-   ```
-   Or run the interactive menu:
-   ```matlab
-   RUN_ME
-   ```

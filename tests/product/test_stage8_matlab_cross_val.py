@@ -9,7 +9,7 @@ import pytest
 import numpy as np
 import pandas as pd
 
-STAGE8_DIR = Path("stage8_matlab_validation")
+STAGE8_DIR = Path("experiments_and_audits/stage8_matlab_validation")
 
 
 def test_01_physics_cross_language_numerical_equivalence():

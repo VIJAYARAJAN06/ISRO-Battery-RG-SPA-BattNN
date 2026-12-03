@@ -166,9 +166,9 @@ def test_normalization_no_test_leakage():
 
 
 def test_existing_raw_datasets_exist_and_immutable():
-    lab1_path = "custom_bms_pinn/datasets/BasePaper_Lab1.csv"
-    leo_path = "custom_bms_pinn/datasets/ISRO_LEO_Satellite_Orbit.csv"
-    dst_path = "custom_bms_pinn/datasets/Aerospace_DST_Dynamic_Stress.csv"
+    lab1_path = "src/custom_bms_pinn/datasets/BasePaper_Lab1.csv"
+    leo_path = "src/custom_bms_pinn/datasets/ISRO_LEO_Satellite_Orbit.csv"
+    dst_path = "src/custom_bms_pinn/datasets/Aerospace_DST_Dynamic_Stress.csv"
 
     for p in [lab1_path, leo_path, dst_path]:
         assert os.path.exists(p), f"Mandatory raw dataset missing: {p}"

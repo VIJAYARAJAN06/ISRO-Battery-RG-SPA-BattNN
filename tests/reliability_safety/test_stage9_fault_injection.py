@@ -252,8 +252,8 @@ def test_fi_44_streaming_safe_reset(default_config):
     from custom_bms_pinn.product.schemas import TelemetrySample
     rt = RealTimeModelingRuntime(
         battery_config=default_config,
-        checkpoint_path="stage4_battnn_development/checkpoints/BasePaper_Lab1/best_model.pt",
-        db_path="stage9_reliability_safety/test_fi_stream.db"
+        checkpoint_path="checkpoints/pretrained/BasePaper_Lab1/best_model.pt",
+        db_path="experiments_and_audits/stage9_reliability_safety/test_fi_stream.db"
     )
     # Process steps
     sample = TelemetrySample(sample_id=0, timestamp_s=0.0, current_a=2.0, voltage_v=4.10)

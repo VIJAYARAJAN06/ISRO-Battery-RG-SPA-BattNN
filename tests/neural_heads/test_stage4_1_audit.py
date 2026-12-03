@@ -96,7 +96,7 @@ def test_04_temporal_jitter_computation():
 # TEST 05: ISRO_LEO Voltage Threshold Regression Test
 # ==============================================================================
 def test_05_isro_leo_voltage_threshold_behavior():
-    t = DatasetLoader.load_csv(Path("custom_bms_pinn/datasets/ISRO_LEO_Satellite_Orbit.csv"), dataset_id="ISRO_LEO")
+    t = DatasetLoader.load_csv(Path("src/custom_bms_pinn/datasets/ISRO_LEO_Satellite_Orbit.csv"), dataset_id="ISRO_LEO")
     
     # 1. With commercial cutoff 4.20V: triggers overflow
     cfg_420 = BatteryConfig.from_ah("CELL_ISRO", 3.2, 0.028, 0.012, 150.0, 0.020, 1800.0, initial_soc=0.95, v0=4.20)

@@ -7,6 +7,7 @@ Launches the local FastAPI REST server and web dashboard.
 
 import sys
 import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 import uvicorn
 
 from custom_bms_pinn.product.api import app

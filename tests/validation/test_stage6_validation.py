@@ -131,7 +131,7 @@ def test_09_all_stage6_csv_manifests_exist():
         "PHYSICAL_DIAGNOSTICS.csv",
         "EFFICIENCY_BENCHMARKS.csv"
     ]
-    base_dir = Path("stage6_validation")
+    base_dir = Path("experiments_and_audits/stage6_validation")
     for m in manifests:
         p = base_dir / m
         assert p.exists(), f"Missing required CSV manifest: {m}"
