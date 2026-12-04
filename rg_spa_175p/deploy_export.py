@@ -88,7 +88,7 @@ def main():
     rows = []
     for ds_name, I_l, V_l in [
         ("target_test (LabData B1-B5 c6-20)", I_te, V_te),
-        ("new_unseen (NASA11 RW4-RW6)", I_unseen, V_unseen),
+        ("held_out_same_domain (NASA11 RW4-RW6)", I_unseen, V_unseen),
     ]:
         maes, rmses, maxs, max_diffs, viols = [], [], [], [], 0
         with torch.no_grad():

@@ -1,6 +1,7 @@
 import copy
 import re
 import sys
+import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -18,7 +19,12 @@ from RNN import LSTM
 
 SEEDS = [42, 123, 456, 789, 2024]
 SEQ_LEN = 60
-K_BUDGET = 25
+SEL_CFG = json.loads((OUT_DIR / "stage4_selected_config.json").read_text(encoding="utf-8"))
+K_BUDGET = int(SEL_CFG["k"])
+SEL_LAM = float(SEL_CFG["lambda"])
+B3_NAME = f"B3 Random-K ({K_BUDGET}p)"
+B4_NAME = f"B4 Sens-only ({K_BUDGET}p)"
+B5_NAME = f"B5 RG-SPA ({K_BUDGET}p, lam={SEL_LAM})"
 
 
 class OfficialConfig:
@@ -146,9 +152,9 @@ for seed in SEEDS:
         "B0 Zero-shot": adapt_with_mask(base_state, [], I_cal_t, V_cal_t, lam=0.0, epochs=0),
         "B1 Full FT (175p)": adapt_with_mask(base_state, all_idx, I_cal_t, V_cal_t, lam=0.0, epochs=60),
         "B2 Last-layer (9p)": adapt_with_mask(base_state, last_layer_idx, I_cal_t, V_cal_t, lam=0.0, epochs=60),
-        "B3 Random-K (25p)": adapt_with_mask(base_state, rand_idx, I_cal_t, V_cal_t, lam=0.0, epochs=60),
-        "B4 Sens-only (25p)": adapt_with_mask(base_state, topk_idx, I_cal_t, V_cal_t, lam=0.0, epochs=60),
-        "B5 RG-SPA (25p, lam=1)": adapt_with_mask(base_state, topk_idx, I_cal_t, V_cal_t, lam=1.0, epochs=60),
+        B3_NAME: adapt_with_mask(base_state, rand_idx, I_cal_t, V_cal_t, lam=0.0, epochs=60),
+        B4_NAME: adapt_with_mask(base_state, topk_idx, I_cal_t, V_cal_t, lam=0.0, epochs=60),
+        B5_NAME: adapt_with_mask(base_state, topk_idx, I_cal_t, V_cal_t, lam=SEL_LAM, epochs=60),
     }
     for m_name, mod in models.items():
         for cell, (mae, rmse, viol) in eval_battnn_per_cell(mod, te_by_cell).items():
@@ -184,11 +190,11 @@ summary.to_csv(OUT_DIR / "benchmark_summary.csv", index=False)
 piv = df_b.pivot(index=["cell", "seed"], columns="model", values="mae_mv")
 rng = np.random.default_rng(42)
 stat_rows = []
-for comp in ["B0 Zero-shot", "B3 Random-K (25p)", "B1 Full FT (175p)", "B4 Sens-only (25p)", "Fitted Physics (9p)"]:
-    diff = (piv[comp] - piv["B5 RG-SPA (25p, lam=1)"]).values
-    w, p = wilcoxon(piv[comp].values, piv["B5 RG-SPA (25p, lam=1)"].values)
+for comp in ["B0 Zero-shot", B3_NAME, "B1 Full FT (175p)", B4_NAME, "Fitted Physics (9p)"]:
+    diff = (piv[comp] - piv[B5_NAME]).values
+    w, p = wilcoxon(piv[comp].values, piv[B5_NAME].values)
     cells = piv.index.get_level_values(0).unique().tolist()
-    boots = [np.mean(np.concatenate([(piv.loc[c, comp] - piv.loc[c, "B5 RG-SPA (25p, lam=1)"]).values for c in rng.choice(cells, len(cells), replace=True)])) for _ in range(2000)]
+    boots = [np.mean(np.concatenate([(piv.loc[c, comp] - piv.loc[c, B5_NAME]).values for c in rng.choice(cells, len(cells), replace=True)])) for _ in range(2000)]
     stat_rows.append({"comparison": f"B5 vs {comp}", "n": len(diff), "mean_diff_mv": float(np.mean(diff)), "ci95_low_mv": float(np.percentile(boots, 2.5)), "ci95_high_mv": float(np.percentile(boots, 97.5)), "p_raw": float(p)})
 
 st_df = pd.DataFrame(stat_rows)

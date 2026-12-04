@@ -75,7 +75,7 @@ for rw in ["Dis_RW4.mat", "Dis_RW5.mat", "Dis_RW6.mat"]:
 rows = []
 for ds_name, I_l, V_l in [
     ("target_test (LabData B1-B5 c6-20)", I_te, V_te),
-    ("new_unseen (NASA11 RW4-RW6)", I_unseen, V_unseen),
+    ("held_out_same_domain (NASA11 RW4-RW6)", I_unseen, V_unseen),
 ]:
     for m_name, mod in [("Zero-shot (theta_s*)", m_zero), ("RG-SPA (theta_t*, k=35)", m_rgspa)]:
         mae, rmse, mx, v_cnt = eval_cycles(mod, I_l, V_l)

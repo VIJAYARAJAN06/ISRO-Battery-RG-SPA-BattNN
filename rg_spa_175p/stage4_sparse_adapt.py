@@ -1,4 +1,5 @@
 import copy
+import json
 import re
 import sys
 from pathlib import Path
@@ -95,32 +96,57 @@ for p in (BATTNN_DIR / "data/LabData").glob("*.npy"):
     if m:
         lab_files[f"{m.group(1)}_c{int(m.group(2))}"] = p
 
+# Split target_cal (15 cycles) into cal_train (10 cycles) and cal_val (5 cycles) across B1-B3
+cal_rows = cal_rows.copy()
+cal_rows["cyc_num"] = cal_rows["cycle_id"].str.extract(r"_c(\d+)$").astype(int)
+cal_rows = cal_rows.sort_values(["cyc_num", "cell"]).reset_index(drop=True)
+cal_train_rows = cal_rows.iloc[:10]
+cal_val_rows = cal_rows.iloc[10:]
+
+I_cal_tr = torch.tensor(np.stack([np.abs(np.load(lab_files[r["cycle_id"]])[0][:SEQ_LEN]) for _, r in cal_train_rows.iterrows()]), dtype=torch.float32)
+V_cal_tr = torch.tensor(np.stack([np.load(lab_files[r["cycle_id"]])[1][:SEQ_LEN] for _, r in cal_train_rows.iterrows()]), dtype=torch.float32)
+I_cal_va = torch.tensor(np.stack([np.abs(np.load(lab_files[r["cycle_id"]])[0][:SEQ_LEN]) for _, r in cal_val_rows.iterrows()]), dtype=torch.float32)
+V_cal_va = torch.tensor(np.stack([np.load(lab_files[r["cycle_id"]])[1][:SEQ_LEN] for _, r in cal_val_rows.iterrows()]), dtype=torch.float32)
 I_cal = torch.tensor(np.stack([np.abs(np.load(lab_files[r["cycle_id"]])[0][:SEQ_LEN]) for _, r in cal_rows.iterrows()]), dtype=torch.float32)
 V_cal = torch.tensor(np.stack([np.load(lab_files[r["cycle_id"]])[1][:SEQ_LEN] for _, r in cal_rows.iterrows()]), dtype=torch.float32)
 
 # Mandatory unit test: lambda=0 vs lambda=10
-_, _, d0 = adapt_sparse(base_state, rank_df.head(25)["param_idx"].tolist(), I_cal, V_cal, lam=0.0, epochs=20)
-_, _, d10 = adapt_sparse(base_state, rank_df.head(25)["param_idx"].tolist(), I_cal, V_cal, lam=10.0, epochs=20)
+_, _, d0 = adapt_sparse(base_state, rank_df.head(25)["param_idx"].tolist(), I_cal_tr, V_cal_tr, lam=0.0, epochs=20)
+_, _, d10 = adapt_sparse(base_state, rank_df.head(25)["param_idx"].tolist(), I_cal_tr, V_cal_tr, lam=10.0, epochs=20)
 assert d0 > d10, f"Anchor unit test failed: d0={d0} <= d10={d10}"
 print(f"UNIT TEST PASS: bitwise frozen=0.0, drift(lam=0)={d0:.4f} > drift(lam=10)={d10:.4f}")
 
-# Sweep k in [18, 25, 35] and lambda in [0.0, 0.01, 0.1, 1.0, 10.0] on target_cal ONLY
+# Sweep k in [18, 25, 35] and lambda in [0.0, 0.01, 0.1, 1.0, 10.0] using cal_train -> cal_val
 sweep_rows = []
-best_mae = float("inf")
-best_model, best_cfg = None, None
+best_val_mae = float("inf")
+best_cfg = None
 for k in [18, 25, 35]:
     top_idx = rank_df.head(k)["param_idx"].tolist()
     for lam in [0.0, 0.01, 0.1, 1.0, 10.0]:
-        m, cal_mae, drift = adapt_sparse(base_state, top_idx, I_cal, V_cal, lam=lam, epochs=80)
-        sweep_rows.append({"k": k, "pur_pct": k / 175 * 100.0, "lambda": lam, "cal_mae_mv": cal_mae, "l2_drift": drift})
-        if cal_mae < best_mae:
-            best_mae = cal_mae
-            best_model = m
-            best_cfg = {"k": k, "lambda": lam, "cal_mae_mv": cal_mae, "l2_drift": drift}
+        m, cal_tr_mae, drift = adapt_sparse(base_state, top_idx, I_cal_tr, V_cal_tr, lam=lam, epochs=80)
+        with torch.no_grad():
+            m.init_x = torch.tensor(OfficialConfig().x0, dtype=torch.float32).repeat(len(I_cal_va), 1)
+            vp_va, _ = m.predict(I_cal_va)
+        cal_va_mae = float(torch.mean(torch.abs(vp_va - V_cal_va)).item() * 1000.0)
+        sweep_rows.append({
+            "k": k, "pur_pct": k / 175 * 100.0, "lambda": lam,
+            "cal_train_mae_mv": cal_tr_mae, "cal_val_mae_mv": cal_va_mae, "l2_drift": drift,
+        })
+        if cal_va_mae < best_val_mae:
+            best_val_mae = cal_va_mae
+            best_cfg = {"k": k, "lambda": lam, "cal_train_mae_mv": cal_tr_mae, "cal_val_mae_mv": cal_va_mae, "l2_drift": drift}
+
+# Refit on full target_cal (15 cycles) with the selected (k, lambda)
+best_model, full_cal_mae, full_drift = adapt_sparse(
+    base_state, rank_df.head(best_cfg["k"])["param_idx"].tolist(), I_cal, V_cal, lam=best_cfg["lambda"], epochs=80
+)
+best_cfg["cal_mae_mv"] = full_cal_mae
+best_cfg["l2_drift"] = full_drift
 
 sweep_df = pd.DataFrame(sweep_rows)
 sweep_df.to_csv(OUT_DIR / "stage4_cal_sweep.csv", index=False)
+(OUT_DIR / "stage4_selected_config.json").write_text(json.dumps(best_cfg, indent=2), encoding="utf-8")
 torch.save({"model_state_dict": best_model.state_dict(), **best_cfg}, OUT_DIR / "theta_t_star_175p.pt")
-print("\n=== STAGE 4 GATE (TARGET_CAL ONLY) ===")
-print(f"Best config on target_cal: k={best_cfg['k']}, lambda={best_cfg['lambda']}, cal_MAE={best_cfg['cal_mae_mv']:.2f} mV, drift={best_cfg['l2_drift']:.4f}")
+print("\n=== STAGE 4 GATE (CAL_TRAIN=10, CAL_VAL=5, SELECTED BY CAL_VAL_MAE) ===")
+print(f"Selected config: k={best_cfg['k']}, lambda={best_cfg['lambda']}, cal_val_MAE={best_cfg['cal_val_mae_mv']:.2f} mV, full_cal_MAE={best_cfg['cal_mae_mv']:.2f} mV, drift={best_cfg['l2_drift']:.4f}")
 print(sweep_df.to_string(index=False))
