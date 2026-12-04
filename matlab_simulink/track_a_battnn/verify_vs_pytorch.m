@@ -23,14 +23,14 @@ w = load(weights_path);
 
 % 2. Circuit parameters for LabData
 params = struct();
-params.V0 = 4.2;
-params.x0 = [8000; 0; 0];
+params.V0 = 4.20;
+params.x0 = [1.0; 0.0; 0.0];
 params.dt = 1.0;
-params.VEOD = 3.2;
-params.Rp = 6000;
-params.Rs = 1.0;
-params.Csp = 40;
-params.Cs = 800;
+params.VEOD = 2.80;
+params.Rp = 10000.0;
+params.Rs = 0.0538926;
+params.Csp = 14.8223;
+params.Cs = 234.387;
 
 % 3. Load input current profile (sent from PyTorch test sequence)
 profile_path = fullfile(results_dir, 'test_current_profile.csv');
@@ -55,3 +55,9 @@ T_out = table((1:n_steps)', I_seq, V_matlab, 'VariableNames', {'Step', 'Current_
 out_csv = fullfile(results_dir, 'matlab_voltage.csv');
 writetable(T_out, out_csv);
 fprintf('MATLAB forward simulation complete. Saved %d points to %s\n', n_steps, out_csv);
+
+% 6. Self-verifying parity check against PyTorch reference
+ref = readtable(fullfile(results_dir, 'python_voltage.csv'));
+err = abs(V_matlab - ref.Voltage_V);
+fprintf('Parity check: max_diff=%.3e V, mean_diff=%.3e V, PASS=%d\n', max(err), mean(err), max(err) < 1e-5);
+assert(max(err) < 1e-5, 'MATLAB vs PyTorch parity check failed!');

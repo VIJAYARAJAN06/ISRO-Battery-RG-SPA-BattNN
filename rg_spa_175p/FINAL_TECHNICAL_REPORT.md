@@ -15,7 +15,7 @@ All splits are enforced disjoint at the code level via [SPLIT_MANIFEST.csv](file
 - **Target Test (`LabData B1–B5 c6–20`, `EMPIRICAL_MEASURED`):** 75 cycles
 - **Held-Out Same-Domain Cells (`NASA11 Dis_RW4–RW6`, `EMPIRICAL_MEASURED`):** 300 cycles (100 cycles/cell; same-domain generalization check, not cross-domain)
 - **`LabData B6` Exclusion:** `B6` contains only 5 cycles (`cycles 1–5`) and has no `cycles 6–20`, so it is explicitly excluded from `target_test` to avoid mixing cycle-range regimes.
-- **Third Independent Empirical Dataset:** Not yet present in `references/BattNN/data/` (`SimData` is synthetic and excluded). Use [predict_new_dataset.py](file:///c:/Users/vijay/Downloads/ISRO%20PROJECT/rg_spa_175p/predict_new_dataset.py) once an external dataset CSV is provided.
+- **Third Independent Empirical Dataset (Formal Limitation):** Cross-domain generalization to a non-NASA/non-LISHEN chemistry has not been empirically tested; validated only on `NASA11` $\rightarrow$ `LabData` and same-domain held-out cells (`LabData B6`, `NASA11 RW4–RW6`). Use [predict_new_dataset.py](file:///c:/Users/vijay/Downloads/ISRO%20PROJECT/rg_spa_175p/predict_new_dataset.py) when an external dataset CSV is available.
 
 ---
 
