@@ -1,0 +1,5 @@
+dataset,model,n_cycles,mae_mv,rmse_mv,max_err_mv,boundary_violations
+target_test (LabData B1-B5 c6-20),Zero-shot (theta_s*),75,344.5828758856032,373.2045770482942,907.1242343902588,22
+target_test (LabData B1-B5 c6-20),"RG-SPA (theta_t*, k=35)",75,200.73528892745972,221.25451237095695,581.3126098632813,0
+new_unseen (NASA11 RW4-RW6),Zero-shot (theta_s*),300,80.88325322278341,99.53562039782766,368.8288211822508,0
+new_unseen (NASA11 RW4-RW6),"RG-SPA (theta_t*, k=35)",300,165.38626402452257,178.49110266750262,400.29831504821755,0

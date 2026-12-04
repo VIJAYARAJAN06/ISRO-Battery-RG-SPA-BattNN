@@ -1,0 +1,2 @@
+stage,git_commit,timestamp,seed,n_params,source_train_cycles,source_test_cycles,source_test_mae_mv,source_test_rmse_mv,source_test_max_err_mv,paper_table3_mae_mv
+Stage 1 - Baseline 175p BattNN,cc2cb18,2026-12-04T11:36:19.625461,42,175,30,70,57.18780369440715,77.0630576681644,250.49201583862325,40.0

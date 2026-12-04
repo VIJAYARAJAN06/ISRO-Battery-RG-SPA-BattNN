@@ -1,7 +1,0 @@
-n_samples,v_min_violations,v_max_violations,v_min_violation_pct,v_max_violation_pct,pos_saturation_count,neg_saturation_count,total_saturation_count,saturation_pct,spike_violations,max_delta_v_v,model,dataset_id
-29,0,0,0.0,0.0,0,0,0,0.0,0,0.4570119380950928,Frozen_Hybrid_Stage4,BasePaper_Lab1
-29,0,0,0.0,0.0,0,0,0,0.0,0,0.4707489013671875,RG_SPA_Adapted_k25,BasePaper_Lab1
-90,0,89,0.0,98.88888888888889,0,0,0,0.0,0,0.05751228332519531,Frozen_Hybrid_Stage4,ISRO_LEO_Satellite_Orbit
-90,0,90,0.0,100.0,0,0,0,0.0,0,0.06114816665649414,RG_SPA_Adapted_k25,ISRO_LEO_Satellite_Orbit
-90,0,0,0.0,0.0,0,54,54,60.0,0,0.49962401390075684,Frozen_Hybrid_Stage4,Aerospace_DST_Dynamic_Stress
-90,0,0,0.0,0.0,0,54,54,60.0,0,0.49921727180480957,RG_SPA_Adapted_k25,Aerospace_DST_Dynamic_Stress

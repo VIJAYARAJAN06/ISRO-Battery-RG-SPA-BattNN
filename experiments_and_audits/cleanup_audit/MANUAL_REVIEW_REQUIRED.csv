@@ -1,6 +1,0 @@
-relative_path,size_bytes,sha256,reason
-Unified_2RC_RG_SPA_BattNN_v1.0.0-rc1.zip,549910,3acfd945cf4a98a6612f89123952c9cd691994a078ccf8b8616fc46e3acaf667,Historical v1.0.0-rc1 release archive; superseded by frozen v1.0.0-rc2
-paper_reference.py,3331,c21a5ad77ea6c831655717d6a8cb4d3cd12b974f09de05360da4fca2676c13a6,Standalone research benchmarking harness in project root; review whether to preserve in scripts/ or keep in root
-run_fresh_benchmark.py,23928,cfcc2cd6185fc40e75be700deb633979e0deb6db73e605e89800457d3f1a1f22,Standalone research benchmarking harness in project root; review whether to preserve in scripts/ or keep in root
-run_verified_fresh.py,36332,8102aca1758f151fd2dccd7bb6ec948fb88982a129e9c9f4a9974907e557d155,Standalone research benchmarking harness in project root; review whether to preserve in scripts/ or keep in root
-stage7_product\telemetry_audit.db,20480,6cbcd240cb714aa3450d166d76e3fbde8538579fcf164fa6460c56e099da2eb2,Telemetry database file from Stage 7 audit; review whether to retain as sample audit data or remove
