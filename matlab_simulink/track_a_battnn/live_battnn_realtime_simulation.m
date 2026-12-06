@@ -42,7 +42,7 @@ switch upper(dataset_name)
         params.Rs = 0.0538926;
         params.Csp = 14.8223;
         params.Cs = 234.387;
-        nasa_file = fullfile(matlab_root, '..', 'references', 'BattNN', 'data', 'NASA11', 'Dis_RW3.mat');
+        nasa_file = fullfile(matlab_root, '..', '..', 'references', 'BattNN', 'data', 'NASA11', 'Dis_RW3.mat');
         raw = load(nasa_file);
         I_seq = raw.re_discharge_data(sample_idx).current;
         V_true = raw.re_discharge_data(sample_idx).voltage;
@@ -52,7 +52,7 @@ switch upper(dataset_name)
         params.Rs = 0.0538926;
         params.Csp = 14.8223;
         params.Cs = 234.387;
-        lab_folder = fullfile(matlab_root, '..', 'references', 'BattNN', 'data', 'LabData');
+        lab_folder = fullfile(matlab_root, '..', '..', 'references', 'BattNN', 'data', 'LabData');
         files = dir(fullfile(lab_folder, 'B1-*.npy'));
         arr = read_npy_data(fullfile(lab_folder, files(min(sample_idx, length(files))).name));
         I_seq = arr(1, :);

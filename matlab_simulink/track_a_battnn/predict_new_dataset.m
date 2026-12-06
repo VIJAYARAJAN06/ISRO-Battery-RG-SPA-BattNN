@@ -18,14 +18,15 @@ function [V_pred, metrics] = predict_new_dataset(csv_path, weights_mat_path, ada
     I_raw = abs(tbl.current_a(:));
     V_raw = tbl.voltage_v(:);
 
-    % Fixed BattNN physical constants (dt = 1.0 s)
-    V0 = 4.20;
-    VEOD = 2.80;
-    Rp = 10000.0;
-    Rs = 0.0538926;
-    Csp = 14.8223;
-    Cs = 234.387;
-    dt = 1.0;
+    % Fixed BattNN physical constants (dt = 1.0 s) matching OfficialConfig
+    params = struct();
+    params.V0 = 4.20;
+    params.VEOD = 2.80;
+    params.Rp = 10000.0;
+    params.Rs = 0.0538926;
+    params.Csp = 14.8223;
+    params.Cs = 234.387;
+    params.dt = 1.0;
 
     w = load(weights_mat_path);
     N = length(I_raw);
@@ -40,33 +41,17 @@ function [V_pred, metrics] = predict_new_dataset(csv_path, weights_mat_path, ada
     M = length(I_eval);
     V_pred = zeros(M, 1);
 
-    % Forward-Euler state propagation: x = [qb; qcp; qcs]
-    qb = 1.0; qcp = 0.0; qcs = 0.0;
+    % Forward-Euler state propagation via verified battnn_pinn_step
+    q = [1.0; 0.0; 0.0];
     for t = 1:M
-        soc = 1.0 / (1.0 + exp(-(w.soc_w2 * (w.soc_w1 * qb + w.soc_b1) + w.soc_b2)));
-        vb_raw = mlp_f_forward(qb, soc, w);
-        vb = (1.0 / (1.0 + exp(-vb_raw))) * V0;
-        g_sp = max(0.0, mlp_g_forward(soc, w));
-
-        vsp = qcp / Csp;
-        vs = qcs / Cs;
-        vp = vb - vsp - vs;
-        V_pred(t) = min(max(vp, VEOD), V0);
-
-        ip = vp / Rp;
-        ib = I_eval(t) + ip;
-        isp = ib - vsp * g_sp;
-        is = ib - vs / Rs;
-
-        qb = qb - ib * dt;
-        qcp = qcp + isp * dt;
-        qcs = qcs + is * dt;
+        [v_step, q] = battnn_pinn_step(I_eval(t), q, params, w);
+        V_pred(t) = min(max(v_step, params.VEOD), params.V0);
     end
 
     err_mv = (V_pred - V_eval) * 1000.0;
     metrics.mae_mv = mean(abs(err_mv));
     metrics.rmse_mv = sqrt(mean(err_mv .^ 2));
-    metrics.boundary_violations = sum(V_pred < VEOD | V_pred > V0);
+    metrics.boundary_violations = sum(V_pred < params.VEOD | V_pred > params.V0);
 
     fprintf('MATLAB RG-SPA-BattNN | MAE=%.2f mV | RMSE=%.2f mV | Violations=%d\n', ...
         metrics.mae_mv, metrics.rmse_mv, metrics.boundary_violations);

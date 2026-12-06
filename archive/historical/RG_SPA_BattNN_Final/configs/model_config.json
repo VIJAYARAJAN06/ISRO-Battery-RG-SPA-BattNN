@@ -1,0 +1,20 @@
+{
+  "architecture": "BattNN_175p",
+  "subnetworks": {"MLP_SOC": 13, "MLP_f": 105, "MLP_g": 57, "total": 175},
+  "physics": {
+    "V0": 4.20,
+    "VEOD": 2.80,
+    "Rp": 10000.0,
+    "Rs": 0.0538926,
+    "Csp": 14.8223,
+    "Cs": 234.387,
+    "x0": [1.0, 0.0, 0.0],
+    "dt_s": 1.0
+  },
+  "rg_spa": {
+    "k": 35,
+    "pur_pct": 20.0,
+    "lambda": 0.0,
+    "cal_split": "9 cal_train (B1-B3 c1-3) / 6 cal_val (B1-B3 c4-5)"
+  }
+}

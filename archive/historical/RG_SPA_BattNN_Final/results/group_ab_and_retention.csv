@@ -1,0 +1,7 @@
+group,model,n_cycles,mae_mv,rmse_mv,violations
+Group A: LabData B1-B3 c6-20 (cal-seen cells),B0 Zero-shot (theta_s*),45,275.80273199905054,323.6711540163227,253
+Group A: LabData B1-B3 c6-20 (cal-seen cells),"B5 RG-SPA V2 (k=35, lam=0)",45,194.30994171960148,228.3691601893525,0
+Group B: LabData B4-B5 c6-20 (unseen cells),B0 Zero-shot (theta_s*),30,280.20805142612295,323.80189731859906,87
+Group B: LabData B4-B5 c6-20 (unseen cells),"B5 RG-SPA V2 (k=35, lam=0)",30,191.26687623045456,226.25937629218916,0
+Source Retention: NASA11 RW4-RW6 (same-domain),B0 Zero-shot (theta_s*),300,188.16605327996905,224.2346275148228,0
+Source Retention: NASA11 RW4-RW6 (same-domain),"B5 RG-SPA V2 (k=35, lam=0)",300,254.73511911444604,282.36707352685715,0
